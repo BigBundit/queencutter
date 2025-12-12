@@ -1,87 +1,91 @@
-import { EntityType, Language } from './types';
+import { FoodItem, Language } from './types';
 
 export const GRAVITY = 0.15;
-export const BLADE_COLOR = '#FFD700'; // Gold Color
-export const BLADE_WIDTH = 8;
+export const BLADE_COLOR = '#e11d48'; 
+export const BLADE_WIDTH = 6;
 export const MAX_LIVES = 5;
 export const MIN_SWIPE_DISTANCE = 10;
+export const CHOPSTICK_REACH = 35; // Smaller radius for precision picking
+export const STORAGE_KEY = 'master_picker_high_scores';
 
-// Bonus Mechanics
-export const BONUS_MULTIPLIER = 3;
-export const BONUS_DURATION_MS = 10000; // 10 Seconds
-export const COMBO_THRESHOLD = 5; // Cuts needed to spawn rainbow fruit
-export const COMBO_TIMEOUT_MS = 800; // Max time between cuts to keep combo
-
-export const VEGETABLES = [
-  { emoji: '🥦', name: 'Broccoli', color: '#4ade80' },
-  { emoji: '🥕', name: 'Carrot', color: '#fb923c' },
-  { emoji: '🌽', name: 'Corn', color: '#facc15' },
-  { emoji: '🍆', name: 'Eggplant', color: '#a78bfa' },
-  { emoji: '🍅', name: 'Tomato', color: '#f87171' },
-  { emoji: '🥒', name: 'Cucumber', color: '#22c55e' },
-  { emoji: '🥔', name: 'Potato', color: '#d6d3d1' },
-  { emoji: '🧅', name: 'Onion', color: '#fdba74' },
-  { emoji: '🧄', name: 'Garlic', color: '#f5f5f4' },
-  { emoji: '🌶️', name: 'Chili', color: '#ef4444' },
+// Food Definitions
+export const FOOD_ITEMS: FoodItem[] = [
+  { name: 'Steak', emoji: '🥩', category: 'MEAT', color: '#b91c1c' },
+  { name: 'Chicken', emoji: '🍗', category: 'MEAT', color: '#d97706' },
+  { name: 'Shrimp', emoji: '🍤', category: 'MEAT', color: '#f97316' },
+  { name: 'Corn', emoji: '🌽', category: 'VEG', color: '#eab308' },
+  { name: 'Broccoli', emoji: '🥦', category: 'VEG', color: '#16a34a' },
+  { name: 'Mushroom', emoji: '🍄', category: 'VEG', color: '#78350f' },
+  { name: 'Apple', emoji: '🍎', category: 'FRUIT', color: '#ef4444' },
+  { name: 'Pineapple', emoji: '🍍', category: 'FRUIT', color: '#facc15' },
+  { name: 'Bread', emoji: '🍞', category: 'CARB', color: '#ca8a04' },
+  { name: 'Chili', emoji: '🌶️', category: 'SPICE', color: '#dc2626' },
 ];
 
-export const BOMB = { emoji: '💣', name: 'Bomb', color: '#1f2937' };
-export const RAINBOW_FRUIT = { emoji: '🌈', name: 'Rainbow Fruit', color: '#ff00ff', isBonus: true };
-
 export const SOUNDS = {
-  slice: [440, 880], // Simple frequency sweep range
-  bomb: [100, 50],
+  slice: [440, 880], 
+  wrong: [150, 100], 
   throw: [200, 300],
-  bonus: [880, 1760] // High pitch for bonus
+  complete: [880, 1760] 
 };
 
 export const TRANSLATIONS = {
   TH: {
-    title: "ควีน",
-    subtitle: "คัตเตอร์",
-    description: "บรรจงหั่นวัตถุดิบด้วยความสง่างาม",
-    avoidBombs: "หลบระเบิด",
-    comboBonus: "โบนัสคอมโบ",
-    startGame: "เริ่มงานเลี้ยง",
-    autoPilotHint: "กด F4 เพื่อเปิดระบบเล่นอัตโนมัติ",
-    autoPilotActive: "ระบบเล่นอัตโนมัติ",
-    swipeToSlice: "ปาดนิ้วเพื่อหั่น",
-    score: "คะแนน",
-    bonus: "โบนัส x3",
-    gameOver: "สิ้นชีพ",
-    chefsCreation: "เมนูจากเชฟหลวง",
-    ingredientsHarvested: "วัตถุดิบที่รวบรวมได้",
+    title: "ยอดเชฟ",
+    subtitle: "นักคีบ",
+    description: "ใช้ตะเกียบคีบอาหารให้ตรงตามออเดอร์ด้านล่าง!",
+    avoidBombs: "ห้ามคีบผิดตัว",
+    comboBonus: "ทำตามลำดับ",
+    startGame: "เปิดร้าน",
+    autoPilotHint: "กด F4 ให้ผู้ช่วยทำงาน",
+    autoPilotActive: "ผู้ช่วยกำลังคีบ",
+    swipeToSlice: "เลื่อนตะเกียบเพื่อคีบ",
+    score: "ออเดอร์ที่ทำได้",
+    bonus: "ถูกต้อง!",
+    gameOver: "ร้านปิดแล้ว",
+    chefsCreation: "เมนูวันนี้",
+    ingredientsHarvested: "วัตถุดิบที่คีบได้",
     more: "และอื่นๆ",
-    playAgain: "เล่นอีกครั้ง",
-    loadingRecipe: "กำลังรังสรรค์เมนูจากสวรรค์...",
-    errorRecipe: "ห้องเครื่องปิดปรับปรุง (เกิดข้อผิดพลาด)",
-    emptyPlate: "จานว่างเปล่า",
-    emptyDesc: "ท่านไม่ได้หั่นผักเลย ลองใหม่อีกครั้งเถิด",
-    mysteryStew: "สตูว์ปริศนา",
-    mysteryDesc: "เชฟหลวงกำลังงีบหลับ (เชื่อมต่อไม่ได้)"
+    playAgain: "เปิดร้านใหม่",
+    loadingRecipe: "กำลังคิดสูตรเมนูเด็ด...",
+    errorRecipe: "ไฟดับ (Error)",
+    emptyPlate: "จานเปล่า",
+    emptyDesc: "ไม่ได้คีบอะไรเลย",
+    mysteryStew: "ชาบูรวมมิตร",
+    mysteryDesc: "สูตรลับจากก้นหม้อ",
+    topScores: "5 อันดับสูงสุด",
+    rank: "อันดับ",
+    date: "วันที่",
+    noScores: "ยังไม่มีสถิติ",
+    close: "ปิด"
   },
   EN: {
-    title: "Queen",
-    subtitle: "Cutter",
-    description: "Slice the harvest with elegance.",
-    avoidBombs: "Avoid Bombs",
-    comboBonus: "Combo Bonus",
-    startGame: "Begin Feast",
-    autoPilotHint: "Press F4 for Auto-Pilot",
-    autoPilotActive: "AUTO PILOT ACTIVE",
-    swipeToSlice: "Swipe to slice",
-    score: "Score",
-    bonus: "x3 BONUS",
-    gameOver: "Perished",
-    chefsCreation: "Royal Chef's Creation",
-    ingredientsHarvested: "Ingredients Harvested",
+    title: "Master",
+    subtitle: "Picker",
+    description: "Use chopsticks to pick items matching the order cards!",
+    avoidBombs: "Don't pick wrong items",
+    comboBonus: "Follow Order",
+    startGame: "Start Cooking",
+    autoPilotHint: "Press F4 for Assistant",
+    autoPilotActive: "AUTO PICKING",
+    swipeToSlice: "Move chopsticks to pick!",
+    score: "Orders",
+    bonus: "Correct!",
+    gameOver: "Kitchen Closed",
+    chefsCreation: "Today's Menu",
+    ingredientsHarvested: "Ingredients Picked",
     more: "more",
-    playAgain: "Play Again",
-    loadingRecipe: "Divining a recipe from the stars...",
-    errorRecipe: "The kitchen is closed (Error).",
+    playAgain: "Cook Again",
+    loadingRecipe: "Creating recipe...",
+    errorRecipe: "Oven broke.",
     emptyPlate: "Empty Plate",
-    emptyDesc: "You didn't slice any vegetables! Try again.",
-    mysteryStew: "Mystery Stew",
-    mysteryDesc: "The AI chef is taking a nap."
+    emptyDesc: "You didn't pick anything!",
+    mysteryStew: "Mystery Pot",
+    mysteryDesc: "Chef's secret mix.",
+    topScores: "Top 5 High Scores",
+    rank: "Rank",
+    date: "Date",
+    noScores: "No scores yet",
+    close: "Close"
   }
 };

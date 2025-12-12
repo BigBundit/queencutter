@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { RecipeResult, Language } from "../types";
+import { GenerationResult, Language } from "../types";
 import { TRANSLATIONS } from "../constants";
 
 const initGenAI = () => {
@@ -10,36 +10,36 @@ const initGenAI = () => {
   return new GoogleGenAI({ apiKey: process.env.API_KEY });
 };
 
-export const generateRecipeFromVeggies = async (ingredients: string[], language: Language): Promise<RecipeResult | null> => {
+export const generateRecipeFromVeggies = async (items: string[], language: Language): Promise<GenerationResult | null> => {
   const ai = initGenAI();
   const t = TRANSLATIONS[language];
 
   if (!ai) return null;
 
-  if (ingredients.length === 0) {
+  if (items.length === 0) {
     return {
-      dishName: t.emptyPlate,
+      title: t.emptyPlate,
       description: t.emptyDesc,
-      ingredientsUsed: []
+      items: []
     };
   }
 
-  // Deduplicate ingredients
-  const uniqueIngredients = Array.from(new Set(ingredients));
+  // Deduplicate items
+  const uniqueItems = Array.from(new Set(items));
   const langPrompt = language === 'TH' ? 'Thai language' : 'English language';
 
   try {
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: `Create a fun or delicious Thai dish name and a short 1-sentence description using these ingredients: ${uniqueIngredients.join(", ")}. If the mix is weird, make a funny name. The output MUST be in ${langPrompt}.`,
+      contents: `Create a creative "BBQ Skewer Menu Name" or "Mixed Grill Dish" and a 1-sentence appetizing description based on these ingredients: ${uniqueItems.join(", ")}. The output MUST be in ${langPrompt}.`,
       config: {
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            dishName: { type: Type.STRING },
+            title: { type: Type.STRING },
             description: { type: Type.STRING },
-            ingredientsUsed: {
+            items: {
               type: Type.ARRAY,
               items: { type: Type.STRING }
             }
@@ -49,16 +49,16 @@ export const generateRecipeFromVeggies = async (ingredients: string[], language:
     });
 
     if (response.text) {
-      return JSON.parse(response.text) as RecipeResult;
+      return JSON.parse(response.text) as GenerationResult;
     }
     return null;
 
   } catch (error) {
-    console.error("Error generating recipe:", error);
+    console.error("Error generating theme:", error);
     return {
-      dishName: t.mysteryStew,
+      title: t.mysteryStew,
       description: t.mysteryDesc,
-      ingredientsUsed: uniqueIngredients
+      items: uniqueItems
     };
   }
 };

@@ -1,9 +1,17 @@
 export type Language = 'TH' | 'EN';
 
 export enum EntityType {
-  VEGETABLE = 'VEGETABLE',
-  BOMB = 'BOMB',
+  FOOD = 'FOOD',
   PARTICLE = 'PARTICLE'
+}
+
+export type FoodCategory = 'MEAT' | 'VEG' | 'FRUIT' | 'CARB' | 'SPICE';
+
+export interface FoodItem {
+  name: string;
+  emoji: string;
+  category: FoodCategory;
+  color: string;
 }
 
 export interface Vector2 {
@@ -22,11 +30,13 @@ export interface Entity {
   rotationSpeed: number;
   radius: number;
   emoji: string;
-  name: string; // For the recipe
+  name: string;
   life: number; // For particles (time to live)
   scale: number;
   color: string; // For particle effects
-  isBonus?: boolean; // New flag for Rainbow Fruit
+  isTarget?: boolean; // Helper to identify if this is the current target
+  isCaught?: boolean; // Is currently held by chopsticks
+  opacity?: number; // Transparency for fading out
 }
 
 export interface SlicePoint {
@@ -35,15 +45,13 @@ export interface SlicePoint {
   life: number;
 }
 
-export interface GameConfig {
-  gravity: number;
-  spawnRate: number;
-  minSpeed: number;
-  maxSpeed: number;
+export interface GenerationResult {
+  title: string;
+  description: string;
+  items: string[];
 }
 
-export interface RecipeResult {
-  dishName: string;
-  description: string;
-  ingredientsUsed: string[];
+export interface HighScore {
+  score: number;
+  date: string;
 }

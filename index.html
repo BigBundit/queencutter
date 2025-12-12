@@ -7,36 +7,48 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
       body {
         overscroll-behavior: none;
         touch-action: none;
-        font-family: 'Prompt', 'Lato', sans-serif;
+        font-family: 'Prompt', 'Fredoka', sans-serif;
       }
-      .luxury-bg {
-        background: radial-gradient(ellipse at center, #1a0b2e 0%, #000000 100%);
+      .theme-bg {
+        background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #fbc2eb 100%);
       }
-      .luxury-pattern {
-        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      .theme-pattern {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.4) 15%, transparent 16%), radial-gradient(rgba(255, 255, 255, 0.4) 15%, transparent 16%);
+        background-size: 60px 60px;
+        background-position: 0 0, 30px 30px;
       }
-      .font-cinzel {
-        font-family: 'Cinzel', 'Prompt', serif;
+      .font-fun {
+        font-family: 'Fredoka', 'Prompt', sans-serif;
       }
-      .font-playfair {
-        font-family: 'Playfair Display', 'Prompt', serif;
-      }
-      .text-gold-gradient {
-        background: linear-gradient(to bottom, #fef3c7, #f59e0b);
+      .text-fun-gradient {
+        background: linear-gradient(to right, #ff6b6b, #9059ff);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
       .glass-panel {
-        background: rgba(10, 5, 20, 0.75);
-        backdrop-filter: blur(12px);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-        border: 1px solid rgba(212, 175, 55, 0.3);
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
+        color: #475569;
+      }
+      .btn-primary {
+        background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        border: 2px solid white;
+        color: #fff;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
       }
     </style>
   <script type="importmap">
@@ -52,7 +64,7 @@
 </script>
 <link rel="stylesheet" href="/index.css">
 </head>
-  <body class="luxury-bg luxury-pattern text-white overflow-hidden select-none">
+  <body class="theme-bg theme-pattern text-slate-700 overflow-hidden select-none">
     <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>
